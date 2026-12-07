@@ -400,54 +400,57 @@ function renderInvestigators() {
 
     return `
       <article class="inv-card ${isSelected ? 'selected' : ''}" data-id="${inv.id}">
-        ${inv.recommended ? '<span class="inv-rec-badge">★ Против Умордхота</span>' : ''}
-        <div class="inv-head">
-          <div class="inv-seal" aria-hidden="true">${inv.monogram}</div>
-          <div>
+        <div class="inv-portrait-wrap" onclick="openDossier('${inv.id}')" title="Открыть личное дело: ${inv.name}">
+          ${inv.recommended ? '<span class="inv-rec-badge">★ Против Умордхота</span>' : ''}
+          <img class="inv-portrait" src="./assets/images/investigators/${inv.id}.jpg" alt="${inv.name} — ${inv.profession}" loading="lazy" />
+          <div class="inv-portrait-fade" aria-hidden="true"></div>
+          <div class="inv-portrait-caption">
             <h3 class="inv-name">${inv.name}</h3>
             <div class="inv-title">${inv.profession}</div>
           </div>
         </div>
 
-        <div class="inv-roles">${rolesHtml}</div>
+        <div class="inv-body">
+          <div class="inv-roles">${rolesHtml}</div>
 
-        <div class="inv-vitals">
-          <div class="vital-item vital-hp">
-            <span>Здоровье</span>
-            <strong>♥ ${inv.health}</strong>
+          <div class="inv-vitals">
+            <div class="vital-item vital-hp">
+              <span>Здоровье</span>
+              <strong>♥ ${inv.health}</strong>
+            </div>
+            <div class="vital-item vital-san">
+              <span>Рассудок</span>
+              <strong>◈ ${inv.sanity}</strong>
+            </div>
+            <div class="vital-item vital-foc">
+              <span>Фокус</span>
+              <strong>✦ ${inv.focus}</strong>
+            </div>
           </div>
-          <div class="vital-item vital-san">
-            <span>Рассудок</span>
-            <strong>◈ ${inv.sanity}</strong>
+
+          <div class="inv-skills">
+            <div class="skill-row"><span>Знания</span><div class="skill-pips">${renderSkillPips(inv.skills.lore)}</div><span>${inv.skills.lore}</span></div>
+            <div class="skill-row"><span>Общение</span><div class="skill-pips">${renderSkillPips(inv.skills.influence)}</div><span>${inv.skills.influence}</span></div>
+            <div class="skill-row"><span>Внимание</span><div class="skill-pips">${renderSkillPips(inv.skills.observation)}</div><span>${inv.skills.observation}</span></div>
+            <div class="skill-row"><span>Сила</span><div class="skill-pips">${renderSkillPips(inv.skills.strength)}</div><span>${inv.skills.strength}</span></div>
+            <div class="skill-row"><span>Воля</span><div class="skill-pips">${renderSkillPips(inv.skills.will)}</div><span>${inv.skills.will}</span></div>
           </div>
-          <div class="vital-item vital-foc">
-            <span>Фокус</span>
-            <strong>✦ ${inv.focus}</strong>
+
+          <blockquote class="inv-quote">${inv.quote}</blockquote>
+
+          <div class="inv-ability">
+            <strong>${inv.abilityName}:</strong> ${inv.ability}
           </div>
-        </div>
+          <p class="inv-vibe">${inv.vibe}</p>
 
-        <div class="inv-skills">
-          <div class="skill-row"><span>Знания</span><div class="skill-pips">${renderSkillPips(inv.skills.lore)}</div><span>${inv.skills.lore}</span></div>
-          <div class="skill-row"><span>Общение</span><div class="skill-pips">${renderSkillPips(inv.skills.influence)}</div><span>${inv.skills.influence}</span></div>
-          <div class="skill-row"><span>Внимание</span><div class="skill-pips">${renderSkillPips(inv.skills.observation)}</div><span>${inv.skills.observation}</span></div>
-          <div class="skill-row"><span>Сила</span><div class="skill-pips">${renderSkillPips(inv.skills.strength)}</div><span>${inv.skills.strength}</span></div>
-          <div class="skill-row"><span>Воля</span><div class="skill-pips">${renderSkillPips(inv.skills.will)}</div><span>${inv.skills.will}</span></div>
-        </div>
-
-        <blockquote class="inv-quote">${inv.quote}</blockquote>
-
-        <div class="inv-ability">
-          <strong>${inv.abilityName}:</strong> ${inv.ability}
-        </div>
-        <p class="inv-vibe">${inv.vibe}</p>
-
-        <div class="inv-card-actions">
-          <button type="button" class="inv-lore-btn" onclick="openDossier('${inv.id}')">
-            📜 История
-          </button>
-          <button type="button" class="inv-select-btn" onclick="toggleInvestigator('${inv.id}')">
-            ${isSelected ? '✓ В отряде' : '+ В отряд'}
-          </button>
+          <div class="inv-card-actions">
+            <button type="button" class="inv-lore-btn" onclick="openDossier('${inv.id}')">
+              📜 История
+            </button>
+            <button type="button" class="inv-select-btn" onclick="toggleInvestigator('${inv.id}')">
+              ${isSelected ? '✓ В отряде' : '+ В отряд'}
+            </button>
+          </div>
         </div>
       </article>
     `;
@@ -469,7 +472,9 @@ function openDossier(id) {
   ).join('');
 
   document.getElementById('modalFileCode').textContent = `${inv.fileCode} • СЕКРЕТНЫЙ АРХИВ АРКХЭМА`;
-  document.getElementById('modalSeal').textContent = inv.monogram;
+  const modalPortrait = document.getElementById('modalPortrait');
+  modalPortrait.src = `./assets/images/investigators/${inv.id}.jpg`;
+  modalPortrait.alt = `${inv.name} — ${inv.profession}`;
   document.getElementById('modalName').textContent = inv.name;
   document.getElementById('modalSub').textContent = `${inv.profession} • ${inv.en}`;
   document.getElementById('modalRoles').innerHTML = rolesHtml;
@@ -577,6 +582,7 @@ function renderSquad() {
 
   slots.innerHTML = members.map(m => `
     <span class="squad-tag">
+      <img class="squad-tag-avatar" src="./assets/images/investigators/${m.id}.jpg" alt="${m.name}" />
       <strong style="cursor:pointer" onclick="openDossier('${m.id}')" title="Открыть личное дело">${m.name}</strong>
       <small style="color:var(--text-muted)">(${m.profession})</small>
       <button type="button" aria-label="Убрать ${m.name}" onclick="toggleInvestigator('${m.id}')">×</button>
