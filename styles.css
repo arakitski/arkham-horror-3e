@@ -1348,10 +1348,10 @@ h1, h2, h3, h4 {
 
 .inv-vitals {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 16px;
-  padding: 10px 8px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 9px 6px;
   background: rgba(0, 0, 0, 0.28);
   border: 1px solid rgba(201, 164, 92, 0.14);
   text-align: center;
@@ -1360,19 +1360,42 @@ h1, h2, h3, h4 {
 .vital-item span {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.63rem;
+  font-size: 0.58rem;
   text-transform: uppercase;
   color: var(--text-dim);
 }
 
 .vital-item strong {
   font-family: var(--font-mono);
-  font-size: 1.05rem;
+  font-size: 0.96rem;
 }
 
 .vital-hp strong { color: #e36b6b; }
 .vital-san strong { color: #7cb6eb; }
 .vital-foc strong { color: var(--gold-bright); }
+.vital-cash strong { color: #77d49a; }
+
+.inv-start-summary {
+  background: rgba(8, 13, 11, 0.72);
+  border: 1px solid rgba(201, 164, 92, 0.2);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.48;
+}
+
+.inv-start-summary strong {
+  color: var(--gold-bright);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.inv-start-summary .choice-tag {
+  color: var(--emerald-soft);
+}
 
 .inv-skills {
   display: grid;
@@ -1880,6 +1903,203 @@ h1, h2, h3, h4 {
   gap: 8px;
 }
 
+/* Modal Tabs & Complete Sheet Breakdown */
+.modal-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--gold-line);
+  padding-bottom: 12px;
+}
+
+.modal-tab-btn {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--gold-line);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modal-tab-btn:hover {
+  color: var(--gold-bright);
+  border-color: var(--gold);
+}
+
+.modal-tab-btn.active {
+  background: rgba(201, 164, 92, 0.2);
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  font-weight: 700;
+}
+
+.modal-pane {
+  display: none;
+}
+
+.modal-pane.active {
+  display: block;
+  animation: fadeLore 0.22s ease;
+}
+
+.sheet-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.sheet-stat-box {
+  background: rgba(0, 0, 0, 0.38);
+  border: 1px solid rgba(201, 164, 92, 0.22);
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.sheet-stat-box span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 3px;
+}
+
+.sheet-stat-box strong {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  color: var(--text-main);
+}
+
+.sheet-start-space {
+  background: rgba(58, 156, 120, 0.1);
+  border: 1px solid rgba(123, 214, 178, 0.35);
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  font-size: 0.9rem;
+  color: #d6ede3;
+}
+
+.sheet-start-space strong {
+  color: var(--emerald-soft);
+}
+
+.sheet-block-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 18px 0 10px;
+}
+
+.sheet-abilities-list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.sheet-ability-item {
+  background: rgba(201, 164, 92, 0.08);
+  border-left: 3px solid var(--gold);
+  padding: 12px 15px;
+  font-size: 0.94rem;
+  color: var(--text-main);
+}
+
+.sheet-ability-item strong {
+  color: var(--gold-bright);
+  display: block;
+  margin-bottom: 3px;
+}
+
+.possessions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.possession-card {
+  background: rgba(8, 12, 10, 0.78);
+  border: 1px solid rgba(201, 164, 92, 0.28);
+  padding: 13px 15px;
+}
+
+.possession-card.choice {
+  border-color: rgba(123, 214, 178, 0.42);
+  background: rgba(58, 156, 120, 0.07);
+}
+
+.possession-card.optional {
+  border-color: rgba(217, 72, 72, 0.45);
+  background: rgba(168, 44, 44, 0.08);
+}
+
+.possession-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.possession-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #f4ebd6;
+}
+
+.possession-meta {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.possession-desc {
+  font-size: 0.87rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Official PDF Resources Strip */
+.pdf-bar {
+  margin-top: 32px;
+  padding: 24px 28px;
+  background: linear-gradient(135deg, rgba(19, 29, 24, 0.92), rgba(10, 15, 13, 0.96));
+  border: 1px solid var(--gold-line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+
+.pdf-bar h4 {
+  font-size: 1.35rem;
+  color: var(--gold-bright);
+  margin-bottom: 4px;
+}
+
+.pdf-bar p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.pdf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .inv-select-btn:hover {
   background: rgba(201, 164, 92, 0.2);
   border-color: var(--gold);
@@ -2137,8 +2357,12 @@ h1, h2, h3, h4 {
 }
 
 @media (max-width: 760px) {
-  .modal-mystic-grid {
+  .modal-mystic-grid,
+  .possessions-grid {
     grid-template-columns: 1fr;
+  }
+  .sheet-overview-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
   .dossier-modal {
     padding: 24px 20px 22px;

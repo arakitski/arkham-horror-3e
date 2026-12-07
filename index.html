@@ -266,6 +266,10 @@
                 <span>Готический детектив, кладбища, охота</span>
               </div>
               <div class="dossier-row">
+                <span>Стартовая локация отряда</span>
+                <span>Деловой центр — Магазин мелочей</span>
+              </div>
+              <div class="dossier-row">
                 <span>Сложность</span>
                 <span style="color:var(--emerald-soft)">★★☆☆☆ (Честный и напряжённый)</span>
               </div>
@@ -644,6 +648,22 @@
         </aside>
       </div>
 
+      <!-- Official PDF Rulebooks & Reference -->
+      <div class="pdf-bar">
+        <div>
+          <h4>📚 Официальные PDF-правила и справочник</h4>
+          <p>
+            Прямые PDF-документы от издателя Fantasy Flight Games (EN) и порталы с русской локализацией Hobby World (Правила + Справочник).
+          </p>
+        </div>
+        <div class="pdf-links">
+          <a class="chip-btn" href="https://images-cdn.fantasyflightgames.com/filer_public/ca/77/ca776ab5-8169-4e4e-9036-dd61843b08e1/ahb01_learn-to-play-compressed.pdf" target="_blank" rel="noopener">📄 Learn to Play (PDF, EN)</a>
+          <a class="chip-btn" href="https://images-cdn.fantasyflightgames.com/filer_public/70/15/70156879-aefe-441e-94a0-1a816872058d/ahb01_rules-reference-compressed.pdf" target="_blank" rel="noopener">📘 Rules Reference (PDF, EN)</a>
+          <a class="chip-btn" href="https://arkham.town/" target="_blank" rel="noopener">🇷🇺 Правила и карты (Arkham.town)</a>
+          <a class="chip-btn" href="https://hobbyworld.ru/uzhas-arkhjema-tretja-redakcija" target="_blank" rel="noopener">🇷🇺 Hobby World (PDF RU)</a>
+        </div>
+      </div>
+
       <!-- Atmosphere Prep -->
       <div class="evening-grid">
         <div class="evening-card">
@@ -705,18 +725,44 @@
         </div>
       </div>
 
-      <blockquote class="modal-quote" id="modalQuote"></blockquote>
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab-btn active" id="tabBtnSheet" onclick="switchModalTab('sheet')">📋 Полная карточка и старт</button>
+        <button type="button" class="modal-tab-btn" id="tabBtnLore" onclick="switchModalTab('lore')">📜 История и мистика</button>
+      </div>
 
-      <div class="modal-story" id="modalStory"></div>
+      <!-- Tab 1: Complete Physical Card Data -->
+      <div class="modal-pane active" id="modalPaneSheet">
+        <div class="sheet-overview-grid" id="modalSheetVitals"></div>
 
-      <div class="modal-mystic-grid">
-        <div class="modal-mystic-card nightmare">
-          <h5>👁️ Личный кошмар / Мистический след</h5>
-          <p id="modalNightmare"></p>
+        <div class="sheet-start-space">
+          <strong>Стартовая позиция (3-я редакция):</strong> В третьей редакции место старта задаётся не листом сыщика, а листом сценария. В нашем сценарии <strong>«Пир для Умордхота»</strong> весь отряд стартует вместе в районе <strong>Деловой центр — Магазин мелочей</strong> (<em>Downtown — General Store</em>).
         </div>
-        <div class="modal-mystic-card">
-          <h5>🗝️ Особая вещь / Реликвия</h5>
-          <p id="modalRelic"></p>
+
+        <div class="sheet-block-title">Свойства листа сыщика</div>
+        <div class="sheet-abilities-list" id="modalAbilities"></div>
+
+        <div class="sheet-block-title">Стартовое снаряжение — обязательные карты</div>
+        <div class="possessions-grid" id="modalFixedItems"></div>
+
+        <div class="sheet-block-title" id="modalChoiceTitle">Выбор на старте — выберите 1 карту из 2</div>
+        <div class="possessions-grid" id="modalChoiceItems"></div>
+      </div>
+
+      <!-- Tab 2: Backstory & Mysticism -->
+      <div class="modal-pane" id="modalPaneLore">
+        <blockquote class="modal-quote" id="modalQuote"></blockquote>
+
+        <div class="modal-story" id="modalStory"></div>
+
+        <div class="modal-mystic-grid">
+          <div class="modal-mystic-card nightmare">
+            <h5>👁️ Личный кошмар / Мистический след</h5>
+            <p id="modalNightmare"></p>
+          </div>
+          <div class="modal-mystic-card">
+            <h5>🗝️ Особая вещь / Реликвия</h5>
+            <p id="modalRelic"></p>
+          </div>
         </div>
       </div>
 
