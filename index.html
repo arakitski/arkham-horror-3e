@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ужас Аркхэма (3-я редакция) — Секретное досье на вечер игры</title>
+  <meta name="description" content="Интерактивный брифинг для вечера настольной игры «Ужас Аркхэма. Третья редакция»: правила, 12 сыщиков с подбором отряда и наш Древний — Умордхот." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Mono:wght@400;600;700&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- ======================================================================
+       NAVIGATION
+       ====================================================================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="nav-brand">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <polygon points="32,4 40,24 60,24 44,37 50,58 32,45 14,58 20,37 4,24 24,24" />
+          <circle cx="32" cy="32" r="9" />
+          <line x1="32" y1="14" x2="32" y2="50" />
+        </svg>
+        <span>Аркхэм • 1926</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">Об игре</a></li>
+          <li><a href="#ancient-one">Наш Древний</a></li>
+          <li><a href="#investigators">Сыщики (12)</a></li>
+          <li><a href="#cheatsheet">Памятка и кубики</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex; align-items:center; gap:10px;">
+        <a href="#squadBuilder" class="nav-squad-pill" title="Перейти к конструктору отряда">
+          <span>Отряд</span>
+          <span class="nav-squad-count" id="navSquadCount">4</span>
+        </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       HERO SECTION
+       ====================================================================== -->
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-fog" aria-hidden="true"></div>
+
+    <div class="container hero-content">
+      <div class="hero-frame">
+        <div class="stamp">СЕКРЕТНОЕ ДОСЬЕ • ДЕЛО № 1926-U</div>
+        <h1 class="hero-title">Ужас Аркхэма</h1>
+        <div class="hero-edition">Третья редакция • Брифинг для сыщиков</div>
+
+        <p class="hero-lead">
+          «Ноябрьский туман опустился на берега Мискатоника. На городских кладбищах вскрыты склепы,
+          а в переулках Ривертауна находят тела со следами нечеловеческих зубов. Полиция молчит.
+          Нам предстоит войти в ночь — вместе.»
+        </p>
+
+        <div class="hero-actions">
+          <a href="#investigators" class="btn btn-gold">Выбрать сыщика</a>
+          <a href="#ancient-one" class="btn btn-crimson">Досье на Древнего: Умордхот</a>
+        </div>
+
+        <div class="hero-meta-grid">
+          <div class="hero-meta-item">
+            <div class="hero-meta-label">Состав</div>
+            <div class="hero-meta-value">1–6 игроков</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="hero-meta-label">Партия</div>
+            <div class="hero-meta-value">2,5 – 3,5 часа</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="hero-meta-label">Жанр</div>
+            <div class="hero-meta-value">Кооперативный нуар</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="hero-meta-label">Сценарий вечера</div>
+            <div class="hero-meta-value">Пир для Умордхота</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 1: ABOUT THE GAME
+       ====================================================================== -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Глава I • Вводная для новичков и ветеранов</span>
+        <h2 class="section-title">Что такое «Ужас Аркхэма» 3-й редакции?</h2>
+        <p class="section-subtitle">
+          Атмосферный кооперативный детектив в антураже 1926 года по мифам Г. Ф. Лавкрафта:
+          вы играете не друг против друга, а плечом к плечу против самой игры.
+        </p>
+        <div class="deco-divider"><span>✦ ◆ ✦</span></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="photo-frame">
+          <img src="./assets/images/desk-briefing.jpg" alt="Стол сыщика 1926 года: карта Аркхэма, револьвер, гримуар и кубики" loading="lazy" />
+          <div class="photo-caption">
+            <span>Архив Мискатоникского университета</span>
+            <span>Аркхэм, Массачусетс</span>
+          </div>
+        </div>
+
+        <div class="pillars-list">
+          <div class="pillar-card">
+            <h3>Все против тьмы (100% кооператив)</h3>
+            <p>
+              Никто не водит игру и никто не «вылетает» в стороне. Каждый берёт роль сыщика — от гангстера с томми-ганом до джазовой певицы или астронома. Победа общая, и поражение тоже.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <h3>Живой детективный сюжет (Архив)</h3>
+            <p>
+              Главная фишка 3-й редакции — колода Архива. В начале партии вы знаете только завязку. Находя улики на улицах города, вы открываете новые карты сюжета — прямо как в мистическом сериале, с неожиданными развилками.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <h3>Модульный город и простые проверки d6</h3>
+            <p>
+              Карта Аркхэма собирается из тайлов районов и улиц. Вся математика прозрачна: значение навыка = сколько кубиков d6 вы бросаете. Выпала <strong>5 или 6</strong> — успех!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="phases-title">Как проходит один раунд</h3>
+      <div class="phases-grid">
+        <div class="phase-card">
+          <span class="phase-num">Фаза 01</span>
+          <h4>Действия сыщиков</h4>
+          <p>
+            В любом удобном порядке каждый делает по <strong>2 разных действия</strong>: бежит по улицам, дерётся с тварями, собирает деньги, снимает безысходность, исследует улики или обменивается вещами.
+          </p>
+        </div>
+        <div class="phase-card">
+          <span class="phase-num">Фаза 02</span>
+          <h4>Фаза монстров</h4>
+          <p>
+            Монстры на карте оживают: охотники выслеживают ближайшего сыщика, патрульные бродят по районам, а вступившие в бой — наносят физический урон и бьют по рассудку.
+          </p>
+        </div>
+        <div class="phase-card">
+          <span class="phase-num">Фаза 03</span>
+          <h4>Фаза контактов</h4>
+          <p>
+            Сердце атмосферы! Если вы не связаны боем, тянете карту своего района (например, «Больница Св. Марии» или «Мискатоник») и переживаете мини-сцену с выбором и наградой.
+          </p>
+        </div>
+        <div class="phase-card">
+          <span class="phase-num">Фаза 04</span>
+          <h4>Фаза мифов</h4>
+          <p>
+            Каждый сыщик вслепую тянет <strong>2 жетона из мешочка Мифов</strong>. Именно здесь город начинает сходить с ума: копится безысходность, приходят монстры, заголовки газет и редкие улики.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Mythos Cup -->
+      <div class="mythos-box">
+        <div class="mythos-result">
+          <div class="mythos-token-circle" id="mythosCircle" aria-hidden="true">🕯️</div>
+          <div class="mythos-text">
+            <h4 id="mythosTitle">Испытайте мешочек Мифов</h4>
+            <p id="mythosDesc">
+              Нажмите кнопку справа, чтобы вытянуть случайный жетон фазы Мифов и посмотреть, какие сюрпризы игра подкидывает каждый раунд.
+            </p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-gold" onclick="drawMythosToken()">Тянуть жетон Мифов</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 2: CHOSEN ANCIENT ONE — UMORDHOTH
+       ====================================================================== -->
+  <section class="section section-crimson" id="ancient-one">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker crimson">Глава II • Выбор сценария на наш вечер</span>
+        <h2 class="section-title">Умордхот — Пожиратель внизу</h2>
+        <p class="section-subtitle">
+          Сценарий «Пир для Умордхота» (Feast for Umôrdhoth) — без спойлеров к сюжетным поворотам Архива.
+        </p>
+        <div class="deco-divider"><span>✦ ◆ ✦</span></div>
+      </div>
+
+      <div class="ancient-hero-grid">
+        <div class="ancient-art-wrap">
+          <img src="./assets/images/umordhoth.jpg" alt="Умордхот — Пожиратель внизу, поднимающийся из подземного свода под кладбищем Аркхэма" loading="lazy" />
+          <div class="ancient-art-overlay">
+            <div class="eyebrow">Древний сценария • Без спойлеров</div>
+            <h3>Умордхот (Umôrdhoth)</h3>
+          </div>
+        </div>
+
+        <div class="ancient-dossier">
+          <div>
+            <div class="stamp emerald" style="margin-bottom:14px;">★ Лучший выбор для первой партии</div>
+            <h3 style="font-size:1.75rem; color:var(--gold-bright); margin-bottom:10px;">
+              Оккультное досье
+            </h3>
+            <p style="font-size:0.96rem; color:var(--text-muted);">
+              Умордхот — исполинская сущность из клубящегося чёрного дыма, теней и тлеющих багровых жил,
+              обитающая в <em>Своде Земной Кончины</em> — подземном склепе-костнице под землями Аркхэма.
+              Веками его голод утолялся естественным уходом смертных. Но теперь тайный культ решил накормить
+              своего бога живыми.
+            </p>
+
+            <div class="dossier-meta">
+              <div class="dossier-row">
+                <span>Титул</span>
+                <span>Пожиратель внизу / Пожиратель душ</span>
+              </div>
+              <div class="dossier-row">
+                <span>Приспешники</span>
+                <span>Культисты в костяных масках и упыри</span>
+              </div>
+              <div class="dossier-row">
+                <span>Атмосфера</span>
+                <span>Готический детектив, кладбища, охота</span>
+              </div>
+              <div class="dossier-row">
+                <span>Сложность</span>
+                <span style="color:var(--emerald-soft)">★★☆☆☆ (Честный и напряжённый)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="why-box">
+            <strong>Почему именно он, а не Азатот?</strong>
+            Буклет правил советует начинать с «Пришествия Азатота», но опытные игроки едины: Азатот часто
+            душит новичков лавиной пространственных аномалий уже к 4-му раунду. <strong>«Пир для Умордхота»</strong> —
+            идеальная первая партия: ясный детективный ритм, яркие схватки с культом, честный баланс и мощный финал!
+          </div>
+        </div>
+      </div>
+
+      <div class="ancient-details-grid">
+        <!-- Vintage Newspaper Clipping -->
+        <article class="newspaper-clip">
+          <div class="newspaper-masthead">
+            <div class="paper-name">The Arkham Advertiser</div>
+            <div class="paper-date">Пятница, 12 ноября 1926 • Экстренный выпуск • 2 цента</div>
+          </div>
+          <h3 class="newspaper-headline">Жуткие находки на кладбище Крайстчёрч: город в панике</h3>
+          <div class="newspaper-body">
+            <p>
+              <strong>АРКХЭМ.</strong> — Уже третье утро подряд полиция оцепляет окрестности Старого кладбища и
+              прибрежных переулков Ривертауна. Обезображенные тела, найденные в сумерках, не похожи на дело
+              рук обычного преступника: коронер отказался зачитывать протокол прессе.
+            </p>
+            <p>
+              Запоздалые прохожие клянутся, что видели в тумане процессию молчаливых фигур в белых масках из
+              звериных черепов. Старожилы шепчутся о древнем культе, презирающем бальзамирование и законы
+              погребения, и о существах, рыщущих в подземных тоннелях под городом.
+            </p>
+            <p>
+              <em>Шериф просит граждан не выходить из дома после заката. Но мы знаем: кто-то должен спуститься во тьму.</em>
+            </p>
+          </div>
+        </article>
+
+        <!-- Spoiler-Free Tactics -->
+        <div class="tactics-panel">
+          <h3>Тактический инструктаж (без спойлеров)</h3>
+          <ul class="tactics-list">
+            <li>
+              <div class="tactic-icon">🔫</div>
+              <div>
+                <strong>Не экономьте на бойцах</strong>
+                <span>Улицы быстро заполняют прожорливые упыри и скрытные культисты в масках. В отряде обязательно нужен минимум один крепкий боец (а на 4+ игроков — двое).</span>
+              </div>
+            </li>
+            <li>
+              <div class="tactic-icon">🔍</div>
+              <div>
+                <strong>Двигайте сюжет Архива с первых ходов</strong>
+                <span>Нашли улику — не копите её вечно, применяйте действие «Исследование». Чем быстрее мы выведем культ на чистую воду, тем меньше шансов у Пожирателя проснуться.</span>
+              </div>
+            </li>
+            <li>
+              <div class="tactic-icon">🕯️</div>
+              <div>
+                <strong>Сдерживайте безысходность (Doom)</strong>
+                <span>В этом сценарии нет хаотичных аномалий, но скопление жетонов безысходности запускает опасную цепную реакцию. Мистик или действие «Охрана» спасут вечер.</span>
+              </div>
+            </li>
+            <li>
+              <div class="tactic-icon">🤝</div>
+              <div>
+                <strong>Обменивайтесь снаряжением</strong>
+                <span>Двое сыщиков в одной локации могут свободно передать друг другу оружие, деньги, союзников и улики — используйте это, чтобы не тратить ходы впустую.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Comparison with other 3 core scenarios -->
+      <details class="other-scenarios">
+        <summary>А какие ещё 3 сценария есть в базовой коробке? (на следующие встречи)</summary>
+        <div class="scenarios-compare-grid">
+          <div class="scenario-mini chosen">
+            <h5>1. Пир для Умордхота ★</h5>
+            <div class="diff">Наш выбор • ★★☆☆☆</div>
+            <p>Готическое расследование против культа плоти и упырей. Лучший вход в игру с отличным темпом.</p>
+          </div>
+          <div class="scenario-mini">
+            <h5>2. Завеса сумерек</h5>
+            <div class="diff">На 2-ю партию • ★★★☆☆</div>
+            <p>Интриги Ордена Серебряных Сумерек и знакомство с механикой пространственных аномалий.</p>
+          </div>
+          <div class="scenario-mini">
+            <h5>3. Эхо из глубин</h5>
+            <div class="diff">Для опытных • ★★★★☆</div>
+            <p>Ктулху, морские глубины и орды Глубоководных — жёсткий боевой сценарий на выживание.</p>
+          </div>
+          <div class="scenario-mini">
+            <h5>4. Пришествие Азатота</h5>
+            <div class="diff">Хардкор • ★★★★★</div>
+            <p>Космический апокалипсис и лавина безысходности. Знаменитое «крещение огнём» для закалённой команды.</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 3: 12 INVESTIGATORS & INTERACTIVE SQUAD BUILDER
+       ====================================================================== -->
+  <section class="section section-alt" id="investigators">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Глава III • Личные дела (Базовая коробка)</span>
+        <h2 class="section-title">12 сыщиков Аркхэма</h2>
+        <p class="section-subtitle">
+          Присмотрите персонажа заранее! У каждого — уникальная способность, 5 навыков (сумма всегда 13),
+          запас здоровья, рассудка и свой стиль игры.
+        </p>
+        <div class="deco-divider"><span>✦ ◆ ✦</span></div>
+      </div>
+
+      <!-- Interactive Squad Builder -->
+      <div class="squad-panel" id="squadBuilder">
+        <div class="squad-top">
+          <div>
+            <h3>Соберите наш отряд</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted);">
+              Кликайте на карточки сыщиков ниже или выберите готовый пресет под количество игроков:
+            </p>
+          </div>
+          <div class="squad-presets">
+            <button type="button" class="chip-btn" onclick="applyPreset(2)">Идеально на 2</button>
+            <button type="button" class="chip-btn" onclick="applyPreset(3)">Идеально на 3</button>
+            <button type="button" class="chip-btn" onclick="applyPreset(4)">Идеально на 4</button>
+            <button type="button" class="chip-btn" onclick="applyPreset(5)">Идеально на 5</button>
+          </div>
+        </div>
+
+        <div class="squad-body">
+          <div class="squad-slots" id="squadSlots"></div>
+
+          <div class="squad-metrics">
+            <div class="metric-bar-row">
+              <span>Бой / Защита</span>
+              <div class="metric-track"><div class="metric-fill" id="metricCombat" style="width:0%"></div></div>
+              <span id="metricCombatVal">0%</span>
+            </div>
+            <div class="metric-bar-row">
+              <span>Поиск улик</span>
+              <div class="metric-track"><div class="metric-fill" id="metricClues" style="width:0%"></div></div>
+              <span id="metricCluesVal">0%</span>
+            </div>
+            <div class="metric-bar-row">
+              <span>Магия / Охрана</span>
+              <div class="metric-track"><div class="metric-fill" id="metricMagic" style="width:0%"></div></div>
+              <span id="metricMagicVal">0%</span>
+            </div>
+            <div class="metric-bar-row">
+              <span>Мобильность</span>
+              <div class="metric-track"><div class="metric-fill" id="metricMobility" style="width:0%"></div></div>
+              <span id="metricMobilityVal">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="squad-advice">
+          <div class="squad-advice-text" id="squadAdvice"></div>
+          <div class="squad-actions">
+            <button type="button" class="chip-btn" onclick="clearSquad()">Очистить</button>
+            <button type="button" class="btn btn-gold" style="padding:9px 18px; font-size:0.74rem;" onclick="copySquadToClipboard()">
+              Скопировать в чат
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar" role="tablist" aria-label="Фильтр сыщиков по ролям">
+        <button type="button" class="filter-btn active" data-filter="all">Все (12)</button>
+        <button type="button" class="filter-btn rec" data-filter="recommended">★ Против Умордхота (6)</button>
+        <button type="button" class="filter-btn" data-filter="guardian">Защитники</button>
+        <button type="button" class="filter-btn" data-filter="seeker">Искатели</button>
+        <button type="button" class="filter-btn" data-filter="mystic">Мистики</button>
+        <button type="button" class="filter-btn" data-filter="rogue">Ловкачи</button>
+        <button type="button" class="filter-btn" data-filter="survivor">Выжившие</button>
+      </div>
+
+      <!-- Investigators Grid (populated by script.js) -->
+      <div class="investigators-grid" id="investigatorsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 4: CHEAT SHEET & DICE SIMULATOR
+       ====================================================================== -->
+  <section class="section" id="cheatsheet">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Глава IV • Шпаргалка за игровой стол</span>
+        <h2 class="section-title">8 действий и проверка на кубиках</h2>
+        <p class="section-subtitle">
+          Всё, что нужно помнить в свой ход: каждый сыщик совершает 2 разных действия (нельзя делать одно и то же дважды за ход).
+        </p>
+        <div class="deco-divider"><span>✦ ◆ ✦</span></div>
+      </div>
+
+      <div class="cheat-grid">
+        <div class="actions-table">
+          <div class="action-tile">
+            <h4>👣 Перемещение</h4>
+            <p>Пройти до 2 делений по карте. За $1 можно пройти ещё на 1 деление (до 2 раз).</p>
+          </div>
+          <div class="action-tile">
+            <h4>💰 Сбор ресурсов</h4>
+            <p>Получить $1 в запас (деньги нужны для покупки оружия, билетов и контактов).</p>
+          </div>
+          <div class="action-tile">
+            <h4>✦ Концентрация</h4>
+            <p>Взять жетон концентрации на любой навык (+1 кубик; можно сбросить для переброса 1 кубика).</p>
+          </div>
+          <div class="action-tile">
+            <h4>🕯️ Охрана (Ward)</h4>
+            <p>Проверка <strong>Знаний</strong>: за каждый успех уберите 1 жетон безысходности со своей клетки.</p>
+          </div>
+          <div class="action-tile">
+            <h4>🔫 Атака</h4>
+            <p>Проверка <strong>Силы</strong> против монстра в вашей клетке: каждый успех наносит 1 рану (плюс бонусы оружия).</p>
+          </div>
+          <div class="action-tile">
+            <h4>💨 Уклонение</h4>
+            <p>Проверка <strong>Внимания</strong>: переверните монстра (изнурите), чтобы вырваться из боя и спокойно уйти.</p>
+          </div>
+          <div class="action-tile">
+            <h4>🔍 Исследование</h4>
+            <p>Проверка <strong>Внимания</strong>: за каждый успех перенесите 1 свою улику на лист сценария — так движется сюжет!</p>
+          </div>
+          <div class="action-tile">
+            <h4>🤝 Обмен / Карта</h4>
+            <p>Бесплатно обменяться вещами с союзником в одной клетке или активировать способность со значком «Действие».</p>
+          </div>
+        </div>
+
+        <!-- Interactive Skill Test Dice Roller -->
+        <aside class="dice-panel">
+          <h3>Симулятор проверки навыка</h3>
+          <p class="hint">
+            Проверьте, на чьей стороне сегодня удача: выберите значение навыка и бросьте кубики d6.
+          </p>
+
+          <div class="dice-controls">
+            <div class="dice-control-group">
+              <label>Количество кубиков (навык + бонусы)</label>
+              <div class="dice-count-btns">
+                <button type="button" class="dice-opt" onclick="setDiceCount(1, this)">1</button>
+                <button type="button" class="dice-opt" onclick="setDiceCount(2, this)">2</button>
+                <button type="button" class="dice-opt active" onclick="setDiceCount(3, this)">3</button>
+                <button type="button" class="dice-opt" onclick="setDiceCount(4, this)">4</button>
+                <button type="button" class="dice-opt" onclick="setDiceCount(5, this)">5</button>
+                <button type="button" class="dice-opt" onclick="setDiceCount(6, this)">6</button>
+              </div>
+            </div>
+
+            <div class="dice-control-group">
+              <label>Состояние сыщика</label>
+              <div class="dice-state-btns">
+                <button type="button" class="dice-opt active" onclick="setDiceState('normal', this)">Обычный (5–6)</button>
+                <button type="button" class="dice-opt" onclick="setDiceState('blessed', this)">Благословен (4–6)</button>
+                <button type="button" class="dice-opt" onclick="setDiceState('cursed', this)">Проклят (6)</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-gold" style="width:100%;" onclick="rollSkillTest()">
+            🎲 Бросить кубики проверки
+          </button>
+
+          <div class="dice-tray" id="diceTray">
+            <span style="color:var(--text-dim); font-size:0.88rem; font-style:italic;">Нажмите кнопку, чтобы совершить бросок...</span>
+          </div>
+          <div class="dice-verdict" id="diceVerdict"></div>
+        </aside>
+      </div>
+
+      <!-- Atmosphere Prep -->
+      <div class="evening-grid">
+        <div class="evening-card">
+          <h4>🎷 Саундтрек 1926 года</h4>
+          <p>
+            Для полного погружения включим на фон <em>Dark Jazz / 1920s Noir Rain Ambience</em>, а к финалу против Умордхота — мрачный эмбиент Cryo Chamber.
+          </p>
+        </div>
+        <div class="evening-card">
+          <h4>🕯️ Время и раскладка</h4>
+          <p>
+            Закладываем 25–30 минут на объяснение правил и раскладку районов Аркхэма + 2,5–3 часа на саму партию. Никакой спешки — читаем художественные тексты вслух!
+          </p>
+        </div>
+        <div class="evening-card">
+          <h4>☕ Что взять с собой</h4>
+          <p>
+            Хорошее настроение, готовность терять рассудок в хорошей компании и перекусы, которые не оставляют следов на картах Аркхэма.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-quote">
+        «Древнейшее и сильнейшее из человеческих чувств — страх, и древнейший, сильнейший страх — страх неведомого.»
+      </p>
+      <div class="footer-meta">
+        Г. Ф. Лавкрафт • Памятка к вечеру «Ужас Аркхэма. Третья редакция» • Сценарий: Пир для Умордхота
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

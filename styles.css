@@ -1,0 +1,1707 @@
+/* ==========================================================================
+   ARKHAM HORROR 3RD EDITION — 1926 ELDRITCH NOIR & ART DECO DOSSIER
+   ========================================================================== */
+
+:root {
+  --bg-void: #070b09;
+  --bg-deep: #0d1411;
+  --bg-card: #121b17;
+  --bg-card-hover: #17231e;
+  --bg-parchment: #e7dcc3;
+  --bg-parchment-dark: #d4c49f;
+
+  --gold: #c9a45c;
+  --gold-bright: #e5c682;
+  --gold-dim: #7d6232;
+  --gold-line: rgba(201, 164, 92, 0.28);
+
+  --emerald: #3a9c78;
+  --emerald-glow: rgba(58, 156, 120, 0.28);
+  --emerald-soft: #7bd6b2;
+
+  --crimson: #a82c2c;
+  --crimson-bright: #d94848;
+  --crimson-glow: rgba(168, 44, 44, 0.32);
+
+  --text-main: #e7e1d2;
+  --text-muted: #a6a090;
+  --text-dim: #747063;
+  --text-ink: #1e1912;
+
+  /* Role colors */
+  --role-guardian: #4a82b5;
+  --role-seeker: #d49b38;
+  --role-mystic: #9b6bc7;
+  --role-rogue: #47a36e;
+  --role-survivor: #c9564b;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Spectral', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --radius: 4px;
+  --shadow-deep: 0 20px 50px rgba(0, 0, 0, 0.7);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  line-height: 1.68;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle film grain & eldritch atmosphere overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--gold-bright);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: #fff2d1;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY & ART DECO DIVIDERS
+   ========================================================================== */
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.section {
+  padding: 92px 0;
+  position: relative;
+}
+
+.section-alt {
+  background: radial-gradient(ellipse at top, rgba(24, 42, 34, 0.48), var(--bg-void) 75%);
+  border-top: 1px solid var(--gold-line);
+  border-bottom: 1px solid var(--gold-line);
+}
+
+.section-crimson {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(120, 24, 24, 0.25), transparent 65%),
+    radial-gradient(ellipse at 85% 90%, rgba(30, 75, 58, 0.16), transparent 55%),
+    #0a0909;
+  border-top: 1px solid rgba(168, 44, 44, 0.45);
+  border-bottom: 1px solid rgba(168, 44, 44, 0.45);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 56px;
+}
+
+.section-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.26em;
+  color: var(--gold);
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.section-kicker.crimson {
+  color: var(--crimson-bright);
+}
+
+.section-title {
+  font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+  color: var(--text-main);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.section-subtitle {
+  font-size: 1.12rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.deco-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 22px auto 0;
+  max-width: 320px;
+}
+
+.deco-divider::before,
+.deco-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.deco-divider span {
+  color: var(--gold);
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+}
+
+/* ==========================================================================
+   STAMP BADGES
+   ========================================================================== */
+
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border: 1.5px solid var(--crimson-bright);
+  color: var(--crimson-bright);
+  background: rgba(168, 44, 44, 0.12);
+  border-radius: 2px;
+  transform: rotate(-1.2deg);
+  box-shadow: inset 0 0 12px rgba(168, 44, 44, 0.18);
+}
+
+.stamp.emerald {
+  border-color: var(--emerald-soft);
+  color: var(--emerald-soft);
+  background: rgba(58, 156, 120, 0.12);
+  transform: rotate(0deg);
+}
+
+.stamp.gold {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  background: rgba(201, 164, 92, 0.1);
+  transform: rotate(0deg);
+}
+
+/* ==========================================================================
+   NAVIGATION
+   ========================================================================== */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(7, 11, 9, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gold-line);
+  transition: background 0.25s ease;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  gap: 16px;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nav-brand svg {
+  width: 28px;
+  height: 28px;
+  color: var(--emerald-soft);
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  position: relative;
+  padding: 4px 0;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--gold-bright);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+.nav-squad-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border: 1px solid var(--gold);
+  background: rgba(201, 164, 92, 0.12);
+  color: var(--gold-bright);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-squad-pill:hover {
+  background: var(--gold);
+  color: var(--bg-void);
+}
+
+.nav-squad-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 50%;
+  background: var(--emerald);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.72rem;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--gold-line);
+  color: var(--gold-bright);
+  padding: 6px 10px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  min-height: 94vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 0 80px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--gold-line);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('assets/images/hero-arkham.jpg');
+  background-size: cover;
+  background-position: center 35%;
+  transform: scale(1.03);
+  filter: brightness(0.45) contrast(1.08) saturate(0.95);
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(18, 42, 33, 0.35), rgba(7, 11, 9, 0.88) 72%),
+    linear-gradient(180deg, rgba(7, 11, 9, 0.7) 0%, rgba(7, 11, 9, 0.25) 45%, var(--bg-void) 100%);
+  z-index: 1;
+}
+
+.hero-fog {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 20% 85%, rgba(58, 156, 120, 0.14), transparent 50%),
+    radial-gradient(ellipse at 80% 75%, rgba(168, 44, 44, 0.12), transparent 50%);
+  animation: fogPulse 11s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes fogPulse {
+  0% { opacity: 0.55; transform: translateY(0); }
+  100% { opacity: 0.95; transform: translateY(-10px); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-frame {
+  border: 1px solid rgba(201, 164, 92, 0.45);
+  padding: 46px 40px 42px;
+  background: rgba(8, 13, 11, 0.62);
+  backdrop-filter: blur(6px);
+  position: relative;
+  box-shadow: var(--shadow-deep), inset 0 0 60px rgba(0, 0, 0, 0.55);
+}
+
+.hero-frame::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(201, 164, 92, 0.2);
+  pointer-events: none;
+}
+
+.hero-title {
+  font-size: clamp(2.8rem, 7vw, 5.2rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f4ebd6;
+  margin: 18px 0 8px;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.9), 0 0 40px rgba(58, 156, 120, 0.22);
+}
+
+.hero-edition {
+  font-family: var(--font-mono);
+  font-size: clamp(0.82rem, 1.5vw, 0.98rem);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 24px;
+}
+
+.hero-lead {
+  font-size: clamp(1.06rem, 1.8vw, 1.24rem);
+  color: #ddd5c2;
+  max-width: 710px;
+  margin: 0 auto 32px;
+  font-style: italic;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border: 1px solid transparent;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #b89146, #d9b870);
+  color: #090d0b;
+  border-color: var(--gold-bright);
+  box-shadow: 0 6px 24px rgba(201, 164, 92, 0.26);
+}
+
+.btn-gold:hover {
+  background: linear-gradient(135deg, #cfa757, #edd08c);
+  color: #070b09;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(201, 164, 92, 0.36);
+}
+
+.btn-crimson {
+  background: rgba(168, 44, 44, 0.22);
+  color: #f3c4c4;
+  border-color: var(--crimson-bright);
+}
+
+.btn-crimson:hover {
+  background: rgba(168, 44, 44, 0.45);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: rgba(18, 27, 23, 0.85);
+  color: var(--gold-bright);
+  border-color: var(--gold-line);
+}
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  background: rgba(201, 164, 92, 0.14);
+}
+
+.hero-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  border-top: 1px solid var(--gold-line);
+  padding-top: 26px;
+}
+
+.hero-meta-item {
+  padding: 10px 8px;
+  background: rgba(14, 22, 18, 0.72);
+  border: 1px solid rgba(201, 164, 92, 0.18);
+}
+
+.hero-meta-label {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+
+.hero-meta-value {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+/* ==========================================================================
+   ART DECO CARDS & ABOUT SECTION
+   ========================================================================== */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 44px;
+  align-items: center;
+  margin-bottom: 64px;
+}
+
+.photo-frame {
+  position: relative;
+  border: 1px solid var(--gold-line);
+  padding: 10px;
+  background: #0c120f;
+  box-shadow: var(--shadow-deep);
+}
+
+.photo-frame img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  filter: contrast(1.04) saturate(0.95);
+}
+
+.photo-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 6px 2px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.pillars-list {
+  display: grid;
+  gap: 18px;
+}
+
+.pillar-card {
+  background: var(--bg-card);
+  border: 1px solid var(--gold-line);
+  border-left: 3px solid var(--gold);
+  padding: 20px 22px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.pillar-card:hover {
+  transform: translateX(4px);
+  border-left-color: var(--emerald-soft);
+}
+
+.pillar-card h3 {
+  font-size: 1.32rem;
+  color: var(--gold-bright);
+  margin-bottom: 6px;
+}
+
+.pillar-card p {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+/* 4 Phases Timeline */
+.phases-title {
+  text-align: center;
+  font-size: 1.85rem;
+  color: var(--gold-bright);
+  margin-bottom: 28px;
+  text-transform: uppercase;
+}
+
+.phases-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 52px;
+}
+
+.phase-card {
+  background: linear-gradient(180deg, #14201b 0%, #0d1411 100%);
+  border: 1px solid var(--gold-line);
+  padding: 24px 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.phase-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--emerald-soft);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.phase-card h4 {
+  font-size: 1.35rem;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.phase-card p {
+  font-size: 0.93rem;
+  color: var(--text-muted);
+}
+
+/* Interactive Mythos Cup Widget */
+.mythos-box {
+  background: linear-gradient(135deg, rgba(18, 30, 25, 0.92), rgba(11, 16, 14, 0.96));
+  border: 1px solid var(--gold);
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 28px;
+  align-items: center;
+  box-shadow: var(--shadow-deep);
+}
+
+.mythos-result {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.mythos-token-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: radial-gradient(circle, #1f332b 0%, #0a100d 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.9rem;
+  flex-shrink: 0;
+  box-shadow: 0 0 24px rgba(58, 156, 120, 0.25);
+  transition: transform 0.35s ease, border-color 0.3s ease;
+}
+
+.mythos-token-circle.pop {
+  transform: scale(1.12) rotate(12deg);
+}
+
+.mythos-token-circle.danger {
+  border-color: var(--crimson-bright);
+  box-shadow: 0 0 26px var(--crimson-glow);
+}
+
+.mythos-token-circle.clue {
+  border-color: var(--emerald-soft);
+  box-shadow: 0 0 26px var(--emerald-glow);
+}
+
+.mythos-text h4 {
+  font-size: 1.35rem;
+  color: var(--gold-bright);
+  margin-bottom: 4px;
+}
+
+.mythos-text p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   ANCIENT ONE SHOWCASE — UMORDHOTH
+   ========================================================================== */
+
+.ancient-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 36px;
+  align-items: stretch;
+  margin-bottom: 42px;
+}
+
+.ancient-art-wrap {
+  position: relative;
+  border: 1px solid rgba(217, 72, 72, 0.5);
+  background: #090707;
+  padding: 10px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(168, 44, 44, 0.16);
+  display: flex;
+  flex-direction: column;
+}
+
+.ancient-art-wrap img {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  object-fit: cover;
+}
+
+.ancient-art-overlay {
+  position: absolute;
+  left: 22px;
+  bottom: 22px;
+  right: 22px;
+  padding: 14px 18px;
+  background: linear-gradient(90deg, rgba(10, 7, 7, 0.92), rgba(10, 7, 7, 0.65));
+  border-left: 3px solid var(--crimson-bright);
+}
+
+.ancient-art-overlay .eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--crimson-bright);
+}
+
+.ancient-art-overlay h3 {
+  font-size: 1.85rem;
+  color: #f8e8d6;
+}
+
+.ancient-dossier {
+  background: rgba(19, 13, 13, 0.88);
+  border: 1px solid rgba(201, 164, 92, 0.35);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.dossier-meta {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 22px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(201, 164, 92, 0.2);
+  border-bottom: 1px solid rgba(201, 164, 92, 0.2);
+}
+
+.dossier-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.94rem;
+}
+
+.dossier-row span:first-child {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+}
+
+.dossier-row span:last-child {
+  text-align: right;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.why-box {
+  background: rgba(58, 156, 120, 0.1);
+  border: 1px solid rgba(123, 214, 178, 0.35);
+  padding: 16px 18px;
+  font-size: 0.95rem;
+  color: #d6ede3;
+}
+
+.why-box strong {
+  color: var(--emerald-soft);
+}
+
+/* Newspaper Clipping & Tactics Grid */
+.ancient-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 36px;
+}
+
+.newspaper-clip {
+  background: linear-gradient(160deg, #e9dec4 0%, #d7c7a2 100%);
+  color: var(--text-ink);
+  padding: 28px 30px;
+  position: relative;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  border: 1px solid #9e8a60;
+}
+
+.newspaper-clip::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 2px double rgba(30, 25, 18, 0.35);
+  pointer-events: none;
+}
+
+.newspaper-masthead {
+  text-align: center;
+  border-bottom: 2px solid #2a2218;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.newspaper-masthead .paper-name {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #17120c;
+}
+
+.newspaper-masthead .paper-date {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #4a3f30;
+}
+
+.newspaper-headline {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #1a140d;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.newspaper-body {
+  font-size: 0.96rem;
+  color: #2b2319;
+  line-height: 1.62;
+  column-count: 1;
+}
+
+.newspaper-body p + p {
+  margin-top: 10px;
+}
+
+.tactics-panel {
+  background: rgba(18, 22, 20, 0.9);
+  border: 1px solid var(--gold-line);
+  padding: 28px 30px;
+}
+
+.tactics-panel h3 {
+  font-size: 1.55rem;
+  color: var(--gold-bright);
+  margin-bottom: 18px;
+}
+
+.tactics-list {
+  list-style: none;
+  display: grid;
+  gap: 16px;
+}
+
+.tactics-list li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.tactic-icon {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--gold-line);
+  background: rgba(201, 164, 92, 0.1);
+  color: var(--gold-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  margin-top: 2px;
+}
+
+.tactics-list strong {
+  display: block;
+  color: var(--text-main);
+  margin-bottom: 2px;
+}
+
+.tactics-list span {
+  font-size: 0.93rem;
+  color: var(--text-muted);
+}
+
+/* Other Scenarios Accordion */
+.other-scenarios {
+  border: 1px solid var(--gold-line);
+  background: rgba(14, 19, 17, 0.8);
+}
+
+.other-scenarios summary {
+  padding: 18px 24px;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.other-scenarios summary::-webkit-details-marker {
+  display: none;
+}
+
+.other-scenarios summary::after {
+  content: "+";
+  font-size: 1.3rem;
+  color: var(--gold);
+}
+
+.other-scenarios[open] summary::after {
+  content: "−";
+}
+
+.scenarios-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  padding: 0 24px 24px;
+}
+
+.scenario-mini {
+  background: #0c120f;
+  border: 1px solid rgba(201, 164, 92, 0.2);
+  padding: 16px;
+}
+
+.scenario-mini.chosen {
+  border-color: var(--emerald-soft);
+  background: rgba(58, 156, 120, 0.08);
+}
+
+.scenario-mini h5 {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  color: var(--gold-bright);
+  margin-bottom: 6px;
+}
+
+.scenario-mini .diff {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.scenario-mini p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   INVESTIGATORS SECTION & TEAM BUILDER
+   ========================================================================== */
+
+.squad-panel {
+  background: linear-gradient(135deg, #121d18, #0c1310);
+  border: 1px solid var(--gold);
+  padding: 26px 28px;
+  margin-bottom: 36px;
+  box-shadow: var(--shadow-deep);
+}
+
+.squad-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.squad-top h3 {
+  font-size: 1.6rem;
+  color: var(--gold-bright);
+}
+
+.squad-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip-btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 7px 12px;
+  background: rgba(201, 164, 92, 0.08);
+  border: 1px solid var(--gold-line);
+  color: var(--text-main);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+
+.chip-btn:hover {
+  border-color: var(--gold);
+  background: rgba(201, 164, 92, 0.2);
+  color: var(--gold-bright);
+}
+
+.squad-body {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.squad-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 54px;
+  align-items: center;
+}
+
+.squad-empty {
+  color: var(--text-dim);
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+.squad-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(58, 156, 120, 0.14);
+  border: 1px solid var(--emerald-soft);
+  padding: 8px 12px;
+  border-radius: 2px;
+  font-size: 0.9rem;
+}
+
+.squad-tag button {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.squad-tag button:hover {
+  color: var(--crimson-bright);
+}
+
+.squad-metrics {
+  display: grid;
+  gap: 8px;
+}
+
+.metric-bar-row {
+  display: grid;
+  grid-template-columns: 112px 1fr 34px;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.metric-track {
+  height: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.metric-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dim), var(--gold-bright));
+  transition: width 0.35s ease;
+}
+
+.metric-fill.good {
+  background: linear-gradient(90deg, #2d7d5e, #68d4aa);
+}
+
+.metric-fill.warn {
+  background: linear-gradient(90deg, #963030, #e05a5a);
+}
+
+.squad-advice {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--gold-line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.squad-advice-text strong {
+  color: var(--emerald-soft);
+}
+
+.squad-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Role Filters */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 34px;
+}
+
+.filter-btn {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 9px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--gold-line);
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  color: var(--gold-bright);
+  border-color: var(--gold);
+}
+
+.filter-btn.active {
+  background: var(--gold);
+  color: var(--bg-void);
+  border-color: var(--gold-bright);
+  font-weight: 600;
+}
+
+.filter-btn.rec.active {
+  background: var(--emerald);
+  color: #fff;
+  border-color: var(--emerald-soft);
+}
+
+/* Investigators Grid */
+.investigators-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.inv-card {
+  background: linear-gradient(180deg, #141f1b 0%, #0d1411 100%);
+  border: 1px solid var(--gold-line);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.inv-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+}
+
+.inv-card.selected {
+  border-color: var(--emerald-soft);
+  box-shadow: 0 0 0 1px var(--emerald-soft), 0 14px 36px rgba(58, 156, 120, 0.2);
+}
+
+.inv-rec-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  background: rgba(58, 156, 120, 0.18);
+  border: 1px solid rgba(123, 214, 178, 0.45);
+  color: var(--emerald-soft);
+}
+
+.inv-head {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.inv-seal {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  background: radial-gradient(circle at 30% 30%, #24362e, #0c120f);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.65);
+}
+
+.inv-name {
+  font-size: 1.38rem;
+  color: #f3ead6;
+  line-height: 1.15;
+}
+
+.inv-title {
+  font-size: 0.88rem;
+  color: var(--gold);
+  font-style: italic;
+}
+
+.inv-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.role-pill {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 2px;
+  border: 1px solid currentColor;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.role-guardian { color: #7bb4e6; }
+.role-seeker { color: #e8b85a; }
+.role-mystic { color: #c094eb; }
+.role-rogue { color: #67c98f; }
+.role-survivor { color: #e07b70; }
+
+.inv-vitals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 10px 8px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(201, 164, 92, 0.14);
+  text-align: center;
+}
+
+.vital-item span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.vital-item strong {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+}
+
+.vital-hp strong { color: #e36b6b; }
+.vital-san strong { color: #7cb6eb; }
+.vital-foc strong { color: var(--gold-bright); }
+
+.inv-skills {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: 82px 1fr 18px;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.skill-pips {
+  display: flex;
+  gap: 4px;
+}
+
+.pip {
+  height: 7px;
+  flex: 1;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 1px;
+}
+
+.pip.filled {
+  background: var(--gold);
+}
+
+.pip.high {
+  background: var(--emerald-soft);
+}
+
+.inv-ability {
+  font-size: 0.9rem;
+  color: var(--text-main);
+  margin-bottom: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(201, 164, 92, 0.16);
+}
+
+.inv-ability strong {
+  color: var(--gold-bright);
+}
+
+.inv-vibe {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.inv-select-btn {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  border: 1px solid var(--gold-line);
+  background: rgba(201, 164, 92, 0.08);
+  color: var(--gold-bright);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.inv-select-btn:hover {
+  background: rgba(201, 164, 92, 0.2);
+  border-color: var(--gold);
+}
+
+.inv-card.selected .inv-select-btn {
+  background: var(--emerald);
+  border-color: var(--emerald-soft);
+  color: #fff;
+}
+
+/* ==========================================================================
+   CHEAT SHEET & DICE ROLLER
+   ========================================================================== */
+
+.cheat-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.actions-table {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.action-tile {
+  background: var(--bg-card);
+  border: 1px solid var(--gold-line);
+  padding: 16px 18px;
+}
+
+.action-tile h4 {
+  font-size: 1.18rem;
+  color: var(--gold-bright);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.action-tile p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Dice Simulator */
+.dice-panel {
+  background: linear-gradient(165deg, #15211c, #0b110e);
+  border: 1px solid var(--gold);
+  padding: 26px;
+  box-shadow: var(--shadow-deep);
+}
+
+.dice-panel h3 {
+  font-size: 1.5rem;
+  color: var(--gold-bright);
+  margin-bottom: 8px;
+}
+
+.dice-panel .hint {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.dice-controls {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.dice-control-group label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+.dice-count-btns,
+.dice-state-btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.dice-opt {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 7px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--gold-line);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.dice-opt.active {
+  background: var(--gold);
+  color: var(--bg-void);
+  border-color: var(--gold-bright);
+  font-weight: 700;
+}
+
+.dice-tray {
+  min-height: 78px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px inset rgba(201, 164, 92, 0.25);
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 14px;
+}
+
+.die {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  background: linear-gradient(145deg, #efe5cf, #cfc09f);
+  color: #19140e;
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6), inset 0 1px 0 #fff;
+  animation: dieDrop 0.3s ease-out;
+}
+
+.die.success {
+  background: linear-gradient(145deg, #62cfa4, #2f8563);
+  color: #06140e;
+  box-shadow: 0 0 18px rgba(98, 207, 164, 0.55);
+}
+
+@keyframes dieDrop {
+  from { transform: translateY(-10px) rotate(-18deg) scale(0.85); opacity: 0.2; }
+  to { transform: translateY(0) rotate(0) scale(1); opacity: 1; }
+}
+
+.dice-verdict {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  min-height: 24px;
+  color: var(--gold-bright);
+}
+
+/* Evening Atmosphere Checklist */
+.evening-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 48px;
+}
+
+.evening-card {
+  background: rgba(16, 24, 20, 0.78);
+  border: 1px solid var(--gold-line);
+  padding: 22px;
+}
+
+.evening-card h4 {
+  font-size: 1.25rem;
+  color: var(--gold-bright);
+  margin-bottom: 8px;
+}
+
+.evening-card p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   FOOTER & TOAST
+   ========================================================================== */
+
+.footer {
+  border-top: 1px solid var(--gold-line);
+  padding: 56px 0 68px;
+  text-align: center;
+  background: #050807;
+}
+
+.footer-quote {
+  max-width: 680px;
+  margin: 0 auto 22px;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--gold-bright);
+}
+
+.footer-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 200;
+  background: #13241d;
+  border: 1px solid var(--emerald-soft);
+  color: #e9f7f1;
+  padding: 12px 20px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  box-shadow: var(--shadow-deep);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: all 0.25s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .investigators-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .phases-grid,
+  .scenarios-compare-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .about-grid,
+  .ancient-hero-grid,
+  .ancient-details-grid,
+  .cheat-grid,
+  .squad-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: rgba(7, 11, 9, 0.97);
+    border-bottom: 1px solid var(--gold-line);
+    flex-direction: column;
+    padding: 20px 24px;
+    gap: 16px;
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .nav-toggle {
+    display: inline-block;
+  }
+  .hero-frame {
+    padding: 30px 18px 26px;
+  }
+  .hero-meta-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .investigators-grid,
+  .phases-grid,
+  .scenarios-compare-grid,
+  .actions-table,
+  .evening-grid {
+    grid-template-columns: 1fr;
+  }
+  .mythos-box {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .mythos-result {
+    flex-direction: column;
+  }
+  .section {
+    padding: 64px 0;
+  }
+}
